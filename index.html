@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Formulae — Math Formula Book for Class 9–12">
+<title>Formulae — Math Made Clear</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- MathJax for rendering formulas beautifully -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea'] },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+
+<style>
+/* ============================================================
+   DESIGN SYSTEM — Ocean Minimalism
+   ============================================================ */
+:root {
+  /* Dark theme (default) */
+  --bg:        #07111f;
+  --bg2:       #0c1a2e;
+  --surface:   #0f2240;
+  --surface2:  #152b4e;
+  --border:    #1e3a5f;
+  --border2:   #274d7a;
+  --text:      #e2edf8;
+  --text2:     #7aaac8;
+  --text3:     #4a7a9b;
+  --accent:    #38bdf8;
+  --accent2:   #06b6d4;
+  --accent3:   #0ea5e9;
+  --warm:      #f0a050;
+  --green:     #34d399;
+  --pink:      #f472b6;
+  --glow:      rgba(56,189,248,0.15);
+  --card-back: #0e2840;
+  --shadow:    0 4px 24px rgba(0,0,0,0.4);
+}
+
+[data-theme="light"] {
+  --bg:        #f0f7ff;
+  --bg2:       #e4f0fc;
+  --surface:   #ffffff;
+  --surface2:  #daeeff;
+  --border:    #b8d8f0;
+  --border2:   #90c0e8;
+  --text:      #0f2240;
+  --text2:     #2a6090;
+  --text3:     #5090b8;
+  --accent:    #0284c7;
+  --accent2:   #0369a1;
+  --accent3:   #0ea5e9;
+  --warm:      #d97706;
+  --green:     #059669;
+  --pink:      #db2777;
+  --glow:      rgba(2,132,199,0.1);
+  --card-back: #cce7fa;
+  --shadow:    0 4px 24px rgba(0,80,150,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* Subtle mesh background */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, rgba(14,42,80,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(6,182,212,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(56,189,248,0.04) 0%, transparent 70%);
+}
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, rgba(186,230,255,0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(6,182,212,0.08) 0%, transparent 55%);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+#header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7,17,31,0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  transition: background 0.3s;
+}
+[data-theme="light"] #header {
+  background: rgba(240,247,255,0.92);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.logo span { color: var(--text2); font-size: 0.75rem; display: block; font-family: 'DM Sans', sans-serif; font-weight: 300; letter-spacing: 0.05em; margin-top: -4px; }
+
+.search-wrap {
+  flex: 1;
+  min-width: 160px;
+  max-width: 340px;
+  position: relative;
+}
+.search-wrap svg {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  color: var(--text3); width: 16px; height: 16px; pointer-events: none;
+}
+#search {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px 8px 34px;
+  border-radius: 22px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: all 0.2s;
+}
+#search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+#search::placeholder { color: var(--text3); }
+
+.hdr-btns { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+.icon-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.pill-btn {
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 5px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pill-btn:hover { background: var(--accent3); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(56,189,248,0.35); }
+
+/* ============================================================
+   TOPIC TABS
+   ============================================================ */
+#tab-bar {
+  position: sticky; top: 60px; z-index: 99;
+  background: rgba(7,17,31,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  transition: background 0.3s;
+}
+[data-theme="light"] #tab-bar { background: rgba(240,247,255,0.9); }
+
+.tabs-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; gap: 2px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs-inner::-webkit-scrollbar { display: none; }
+
+.tab {
+  padding: 12px 18px;
+  border: none;
+  background: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab:hover { color: var(--text2); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-badge {
+  background: var(--surface2);
+  color: var(--text3);
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+.tab.active .tab-badge { background: rgba(56,189,248,0.15); color: var(--accent); }
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+#main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  position: relative; z-index: 1;
+}
+
+/* Topic section */
+.topic-section { display: none; }
+.topic-section.active { display: block; animation: fadeUp 0.4s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.section-header {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--text);
+}
+.section-subtitle {
+  font-size: 0.82rem;
+  color: var(--text3);
+  font-weight: 400;
+}
+
+/* Sub-section */
+.subsection { margin-bottom: 32px; }
+.subsection-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent2);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.subsection-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============================================================
+   FORMULA CARDS — FLIP
+   ============================================================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+}
+
+.card-wrap {
+  perspective: 1000px;
+  height: 160px;
+  cursor: pointer;
+}
+.card-wrap.tall { height: 190px; }
+.card-wrap.short { height: 130px; }
+
+.card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 14px;
+}
+.card-wrap.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 16px 18px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+  overflow: hidden;
+}
+.card-face::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card-wrap:hover .card-face { border-color: var(--border2); }
+
+/* Front */
+.card-front {
+  background: var(--surface);
+}
+.card-front .card-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+.card-front .card-formula {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.5;
+  padding: 4px 0;
+}
+.card-front .card-name {
+  font-size: 0.78rem;
+  color: var(--text2);
+  margin-top: 6px;
+}
+.card-front .card-hint {
+  font-size: 0.68rem;
+  color: var(--text3);
+  font-style: italic;
+  margin-top: 2px;
+}
+.card-flip-cue {
+  position: absolute; bottom: 10px; right: 12px;
+  font-size: 0.62rem;
+  color: var(--text3);
+  opacity: 0.6;
+  display: flex; align-items: center; gap: 3px;
+}
+.bm-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: none; border: none; cursor: pointer;
+  font-size: 0.95rem; color: var(--text3);
+  transition: all 0.2s; z-index: 2;
+  line-height: 1;
+  padding: 2px;
+}
+.bm-btn:hover { color: var(--warm); transform: scale(1.2); }
+.bm-btn.saved { color: var(--warm); }
+
+/* Back */
+.card-back {
+  background: var(--card-back);
+  transform: rotateY(180deg);
+}
+.card-back .back-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.card-back .back-text {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.55;
+  flex: 1;
+  overflow-y: auto;
+}
+.card-back .back-example {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--green);
+  font-style: italic;
+}
+
+/* Color accents per topic */
+.card-algebra .card-front { border-left: 3px solid var(--accent); }
+.card-trig .card-front    { border-left: 3px solid var(--green); }
+.card-indices .card-front { border-left: 3px solid var(--warm); }
+.card-calculus .card-front{ border-left: 3px solid var(--pink); }
+.card-deriv .card-front   { border-left: 3px solid #a78bfa; }
+
+/* Search highlight */
+.card-wrap.hidden { display: none; }
+.card-wrap.search-match .card-front { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
+
+/* ============================================================
+   BOOKMARKS PANEL
+   ============================================================ */
+#bookmarks-panel {
+  position: fixed; right: 0; top: 0; bottom: 0; z-index: 300;
+  width: min(340px, 100vw);
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.3);
+}
+#bookmarks-panel.open { transform: translateX(0); }
+
+.panel-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.panel-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.panel-close {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text2); width: 30px; height: 30px;
+  border-radius: 8px; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.panel-close:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+#bookmarks-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+.bm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.bm-card-topic { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 4px; }
+.bm-card-formula { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+.bm-card-name { font-size: 0.8rem; color: var(--text2); }
+.bm-remove { position: absolute; top: 8px; right: 10px; background: none; border: none; cursor: pointer; color: var(--text3); font-size: 0.85rem; transition: color 0.2s; }
+.bm-remove:hover { color: var(--pink); }
+.bm-empty { text-align: center; padding: 40px 20px; color: var(--text3); font-style: italic; font-size: 0.9rem; }
+
+/* ============================================================
+   QUIZ PANEL
+   ============================================================ */
+#quiz-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+#quiz-overlay.open { display: flex; }
+
+#quiz-box {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(56,189,248,0.15);
+  animation: quizIn 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes quizIn { from{transform:scale(0.9) translateY(20px);opacity:0} to{transform:scale(1);opacity:1} }
+
+.quiz-header {
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.quiz-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--text); }
+
+.quiz-body { padding: 24px; }
+
+#quiz-progress-bar-wrap {
+  height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 20px; overflow: hidden;
+}
+#quiz-progress-bar { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+
+#quiz-q-num { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 8px; }
+#quiz-question { font-size: 1.05rem; color: var(--text); margin-bottom: 6px; line-height: 1.5; font-weight: 500; }
+#quiz-formula-hint { font-size: 0.9rem; color: var(--accent); margin-bottom: 22px; text-align: center; padding: 10px; background: rgba(56,189,248,0.08); border-radius: 8px; border: 1px solid rgba(56,189,248,0.15); }
+
+#quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+
+.qopt {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  transition: all 0.18s;
+  text-align: left;
+  line-height: 1.4;
+}
+.qopt:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.qopt.correct { background: rgba(52,211,153,0.15); border-color: var(--green); color: var(--green); }
+.qopt.wrong   { background: rgba(244,114,182,0.12); border-color: var(--pink); color: var(--pink); }
+.qopt:disabled { cursor: default; transform: none; }
+
+#quiz-feedback { min-height: 32px; font-size: 0.9rem; margin-bottom: 8px; font-style: italic; }
+#quiz-score-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text3); }
+#quiz-score-row span { color: var(--accent); font-weight: 600; }
+
+.quiz-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Quiz result screen */
+#quiz-result { padding: 32px 24px; text-align: center; display: none; }
+#quiz-result.show { display: block; }
+.result-score { font-family: 'DM Serif Display', serif; font-size: 4rem; color: var(--accent); line-height: 1; }
+.result-label { font-size: 1rem; color: var(--text2); margin-top: 6px; margin-bottom: 20px; }
+.result-msg { font-size: 1.1rem; color: var(--text); font-weight: 500; margin-bottom: 24px; }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); padding: 10px 22px; border-radius: 24px;
+  font-size: 0.88rem; z-index: 999;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.25s;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+}
+#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ============================================================
+   NO RESULTS
+   ============================================================ */
+#no-results {
+  text-align: center; padding: 60px 20px;
+  color: var(--text3); font-style: italic; display: none;
+}
+#no-results .nr-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+.MJX-TEX { font-size: 1rem; }
+
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .card-wrap { height: 145px; }
+  .card-wrap.tall { height: 170px; }
+  .card-face { padding: 12px 12px; }
+  #quiz-options { grid-template-columns: 1fr; }
+  .logo span { display: none; }
+  .hdr-btns .pill-btn span { display: none; }
+}
+
+@media (max-width: 380px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      Formulae
+      <span>Math Reference · Class 9–12</span>
+    </div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search any formula…" autocomplete="off">
+    </div>
+
+    <div class="hdr-btns">
+      <button class="icon-btn" id="theme-btn" title="Toggle theme">🌙</button>
+      <button class="icon-btn" id="bm-toggle-btn" title="Bookmarks">🔖</button>
+      <button class="pill-btn" id="quiz-btn">⚡ <span>Quick Quiz</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<nav id="tab-bar">
+  <div class="tabs-inner">
+    <button class="tab active" data-topic="algebra">📐 Algebra <span class="tab-badge" id="badge-algebra"></span></button>
+    <button class="tab" data-topic="trig">📏 Trigonometry <span class="tab-badge" id="badge-trig"></span></button>
+    <button class="tab" data-topic="indices">🔢 Indices & Log <span class="tab-badge" id="badge-indices"></span></button>
+    <button class="tab" data-topic="calculus">∫ Calculus <span class="tab-badge" id="badge-calculus"></span></button>
+    <button class="tab" data-topic="deriv">∂ Derivatives <span class="tab-badge" id="badge-deriv"></span></button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+  <div id="no-results"><div class="nr-icon">🔍</div>No formulas match your search.</div>
+
+  <!-- ── ALGEBRA ── -->
+  <section class="topic-section active" id="sec-algebra">
+    <div class="section-header">
+      <div class="section-title">Algebra</div>
+      <div class="section-subtitle">Class 9–10 · Core Identities & Rules</div>
+    </div>
+    <!-- cards injected by JS -->
+  </section>
+
+  <!-- ── TRIGONOMETRY ── -->
+  <section class="topic-section" id="sec-trig">
+    <div class="section-header">
+      <div class="section-title">Trigonometry</div>
+      <div class="section-subtitle">Class 9–10 · Ratios, Identities & Values</div>
+    </div>
+  </section>
+
+  <!-- ── INDICES ── -->
+  <section class="topic-section" id="sec-indices">
+    <div class="section-header">
+      <div class="section-title">Indices & Logarithms</div>
+      <div class="section-subtitle">Class 11–12 · Laws of Exponents & Log Rules</div>
+    </div>
+  </section>
+
+  <!-- ── CALCULUS ── -->
+  <section class="topic-section" id="sec-calculus">
+    <div class="section-header">
+      <div class="section-title">Calculus</div>
+      <div class="section-subtitle">Class 11–12 · Limits, Integration & Key Theorems</div>
+    </div>
+  </section>
+
+  <!-- ── DERIVATIVES ── -->
+  <section class="topic-section" id="sec-deriv">
+    <div class="section-header">
+      <div class="section-title">Derivatives</div>
+      <div class="section-subtitle">Class 11–12 · Differentiation Rules & Standard Results</div>
+    </div>
+  </section>
+</main>
+
+<!-- BOOKMARKS PANEL -->
+<div id="bookmarks-panel">
+  <div class="panel-header">
+    <div class="panel-title">🔖 Bookmarks</div>
+    <button class="panel-close" id="bm-close">✕</button>
+  </div>
+  <div id="bookmarks-list">
+    <div class="bm-empty">No bookmarks yet.<br>Tap ☆ on any card to save it.</div>
+  </div>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div id="quiz-overlay">
+  <div id="quiz-box">
+    <div class="quiz-header">
+      <div class="quiz-title">⚡ Quick Quiz</div>
+      <button class="panel-close" id="quiz-close">✕</button>
+    </div>
+    <div class="quiz-body" id="quiz-body">
+      <div id="quiz-progress-bar-wrap"><div id="quiz-progress-bar" style="width:10%"></div></div>
+      <div id="quiz-q-num">Question 1 of 10</div>
+      <div id="quiz-question"></div>
+      <div id="quiz-formula-hint"></div>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback"></div>
+      <div id="quiz-score-row">Score: <span id="q-score">0</span> &nbsp;/&nbsp; Answered: <span id="q-ans">0</span></div>
+    </div>
+    <div id="quiz-result">
+      <div class="result-score" id="res-score">0/10</div>
+      <div class="result-label">Quiz Complete!</div>
+      <div class="result-msg" id="res-msg"></div>
+    </div>
+    <div class="quiz-footer">
+      <button class="icon-btn" id="quiz-restart" style="width:auto;padding:0 14px;gap:6px;font-size:0.85rem;">↺ Restart</button>
+      <button class="pill-btn" id="quiz-next" style="display:none">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// FORMULA DATA
+// ============================================================
+const FORMULAS = {
+
+  algebra: [
+    // Identities
+    { id:'a1', sub:'Algebraic Identities', name:'Square of Sum', tag:'Identity',
+      formula:'$(a+b)^2 = a^2 + 2ab + b^2$',
+      explain:'Expand $(a+b)^2$ by multiplying $(a+b)(a+b)$. You always get the square of both terms plus twice their product.',
+      example:'$(x+3)^2 = x^2 + 6x + 9$' },
+
+    { id:'a2', sub:'Algebraic Identities', name:'Square of Difference', tag:'Identity',
+      formula:'$(a-b)^2 = a^2 - 2ab + b^2$',
+      explain:'Like the sum identity but the middle term is negative. Note: $(a-b)^2$ is never negative!',
+      example:'$(x-4)^2 = x^2 - 8x + 16$' },
+
+    { id:'a3', sub:'Algebraic Identities', name:'Difference of Squares', tag:'Identity',
+      formula:'$a^2 - b^2 = (a+b)(a-b)$',
+      explain:'This is one of the most useful factorisations. Any difference of two squared terms can be factored into this product.',
+      example:'$x^2 - 9 = (x+3)(x-3)$' },
+
+    { id:'a4', sub:'Algebraic Identities', name:'Sum of Cubes', tag:'Identity',
+      formula:'$a^3 + b^3 = (a+b)(a^2-ab+b^2)$',
+      explain:'A cube sum always factors into a linear × quadratic. The quadratic has a negative middle term.',
+      example:'$8 + x^3 = (2+x)(4-2x+x^2)$' },
+
+    { id:'a5', sub:'Algebraic Identities', name:'Difference of Cubes', tag:'Identity',
+      formula:'$a^3 - b^3 = (a-b)(a^2+ab+b^2)$',
+      explain:'Like sum of cubes but the linear factor is $(a-b)$ and the quadratic has a positive middle term.',
+      example:'$x^3 - 27 = (x-3)(x^2+3x+9)$' },
+
+    { id:'a6', sub:'Algebraic Identities', name:'Cube of Sum', tag:'Identity',
+      formula:'$(a+b)^3 = a^3+3a^2b+3ab^2+b^3$',
+      explain:'Expand by multiplying $(a+b)$ three times. Coefficients follow Pascal\'s triangle: 1, 3, 3, 1.',
+      example:'$(x+2)^3 = x^3+6x^2+12x+8$' },
+
+    { id:'a7', sub:'Quadratic Formula', name:'Quadratic Formula', tag:'Formula',
+      formula:'$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$',
+      explain:'Solves any quadratic $ax^2+bx+c=0$. The discriminant $\\Delta = b^2-4ac$ tells you: $>0$ two real roots, $=0$ one root, $<0$ no real roots.',
+      example:'For $x^2-5x+6=0$: $x=\\frac{5\\pm\\sqrt{1}}{2}=3$ or $2$' },
+
+    { id:'a8', sub:'Quadratic Formula', name:'Discriminant', tag:'Key Fact',
+      formula:'$\\Delta = b^2 - 4ac$',
+      explain:'$\\Delta > 0$: two distinct real roots. $\\Delta = 0$: one repeated root. $\\Delta < 0$: no real roots (complex roots).',
+      example:'$x^2+x+1$: $\\Delta=1-4=-3 < 0$, no real roots' },
+
+    { id:'a9', sub:'Quadratic Formula', name:'Sum & Product of Roots', tag:'Key Fact',
+      formula:'$\\alpha+\\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}$',
+      explain:'For $ax^2+bx+c=0$ with roots $\\alpha, \\beta$. Very useful for forming new equations from roots without solving.',
+      example:'For $x^2-5x+6$: sum$=5$, product$=6$' },
+
+    { id:'a10', sub:'AP & GP', name:'Arithmetic Progression (AP)', tag:'Sequence',
+      formula:'$a_n = a + (n-1)d$',
+      explain:'$a$ = first term, $d$ = common difference, $n$ = term number. Each term increases by the same amount.',
+      example:'AP: 2,5,8,… $a_7 = 2+6(3)=20$' },
+
+    { id:'a11', sub:'AP & GP', name:'Sum of AP', tag:'Sequence',
+      formula:'$S_n = \\dfrac{n}{2}[2a + (n-1)d]$',
+      explain:'Adds up the first $n$ terms of an AP. Alternatively use $S_n = \\frac{n}{2}(a + l)$ if you know the last term $l$.',
+      example:'First 10 terms of 1,3,5,…: $S_{10}=5(2+18)=100$' },
+
+    { id:'a12', sub:'AP & GP', name:'Geometric Progression (GP)', tag:'Sequence',
+      formula:'$a_n = a \\cdot r^{n-1}$',
+      explain:'$a$ = first term, $r$ = common ratio. Each term is multiplied by $r$. If $|r|<1$ terms shrink, if $|r|>1$ they grow.',
+      example:'GP: 3,6,12,… $a_5=3 \\cdot 2^4=48$' },
+
+    { id:'a13', sub:'AP & GP', name:'Sum of GP', tag:'Sequence',
+      formula:'$S_n = \\dfrac{a(r^n - 1)}{r - 1},\\; r \\neq 1$',
+      explain:'For a geometric series. If $|r|<1$, the infinite sum is $S_\\infty = \\frac{a}{1-r}$.',
+      example:'Sum of 3+6+12+24: $S_4=\\frac{3(16-1)}{1}=45$' },
+
+    { id:'a14', sub:'Special Sums', name:'Sum of Natural Numbers', tag:'Special Sum',
+      formula:'$\\displaystyle\\sum_{k=1}^{n} k = \\dfrac{n(n+1)}{2}$',
+      explain:'Gauss\'s famous trick: pair up first and last, second and second-last — each pair sums to $(n+1)$.',
+      example:'$1+2+\\cdots+100 = \\frac{100 \\times 101}{2} = 5050$' },
+
+    { id:'a15', sub:'Special Sums', name:'Sum of Squares', tag:'Special Sum',
+      formula:'$\\displaystyle\\sum_{k=1}^{n} k^2 = \\dfrac{n(n+1)(2n+1)}{6}$',
+      explain:'Sum of the squares of the first $n$ natural numbers. Useful in statistics (variance) and series problems.',
+      example:'$1^2+2^2+3^2+4^2 = \\frac{4 \\cdot 5 \\cdot 9}{6} = 30$' },
+
+    { id:'a16', sub:'Special Sums', name:'Sum of Cubes', tag:'Special Sum',
+      formula:'$\\displaystyle\\sum_{k=1}^{n} k^3 = \\left[\\dfrac{n(n+1)}{2}\\right]^2$',
+      explain:'A beautiful result — the sum of the first $n$ cubes equals the square of the sum of the first $n$ natural numbers!',
+      example:'$1^3+2^3+3^3 = (1+2+3)^2 = 36$' },
+  ],
+
+  trig: [
+    { id:'t1', sub:'Basic Ratios', name:'Sine', tag:'Definition',
+      formula:'$\\sin\\theta = \\dfrac{\\text{Opposite}}{\\text{Hypotenuse}}$',
+      explain:'"SOH" in SOH-CAH-TOA. In a right triangle, sin is opposite over hypotenuse. Range: $[-1, 1]$.',
+      example:'In a 3-4-5 triangle, $\\sin\\theta = 3/5 = 0.6$' },
+
+    { id:'t2', sub:'Basic Ratios', name:'Cosine', tag:'Definition',
+      formula:'$\\cos\\theta = \\dfrac{\\text{Adjacent}}{\\text{Hypotenuse}}$',
+      explain:'"CAH" in SOH-CAH-TOA. Cosine is the adjacent side over hypotenuse. $\\cos 0° = 1$, $\\cos 90° = 0$.',
+      example:'3-4-5 triangle: $\\cos\\theta = 4/5 = 0.8$' },
+
+    { id:'t3', sub:'Basic Ratios', name:'Tangent', tag:'Definition',
+      formula:'$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{\\text{Opp}}{\\text{Adj}}$',
+      explain:'"TOA". Tangent is the ratio of opposite to adjacent, or sin÷cos. Undefined at $90°$.',
+      example:'3-4-5 triangle: $\\tan\\theta = 3/4 = 0.75$' },
+
+    { id:'t4', sub:'Basic Ratios', name:'Reciprocal Ratios', tag:'Definition',
+      formula:'$\\csc = \\frac{1}{\\sin},\\;\\sec = \\frac{1}{\\cos},\\;\\cot = \\frac{1}{\\tan}$',
+      explain:'Cosecant, secant, cotangent are just reciprocals of sin, cos, tan. Easy to remember: each pair shares two letters.',
+      example:'If $\\sin\\theta = 0.5$, then $\\csc\\theta = 2$' },
+
+    { id:'t5', sub:'Pythagorean Identities', name:'Fundamental Identity', tag:'Identity',
+      formula:'$\\sin^2\\theta + \\cos^2\\theta = 1$',
+      explain:'Comes directly from Pythagoras\' theorem applied to the unit circle. This is the most important trig identity.',
+      example:'If $\\sin\\theta = 0.6$, then $\\cos\\theta = \\sqrt{1-0.36} = 0.8$' },
+
+    { id:'t6', sub:'Pythagorean Identities', name:'Tangent Identity', tag:'Identity',
+      formula:'$1 + \\tan^2\\theta = \\sec^2\\theta$',
+      explain:'Divide $\\sin^2+\\cos^2=1$ by $\\cos^2$. Great for simplifying expressions involving tan and sec.',
+      example:'$\\sec^2 45° = 1 + \\tan^2 45° = 1+1=2$' },
+
+    { id:'t7', sub:'Pythagorean Identities', name:'Cotangent Identity', tag:'Identity',
+      formula:'$1 + \\cot^2\\theta = \\csc^2\\theta$',
+      explain:'Divide $\\sin^2+\\cos^2=1$ by $\\sin^2$. Useful when you see $\\cot$ and $\\csc$ in the same expression.',
+      example:'Verify: $1+\\cot^2 30° = 1+3 = 4 = \\csc^2 30°$' },
+
+    { id:'t8', sub:'Angle Addition', name:'Sum Formula for Sin', tag:'Formula',
+      formula:'$\\sin(A\\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$',
+      explain:'Expands sine of a sum/difference. Note the sign on the right matches the ± on the left.',
+      example:'$\\sin 75° = \\sin(45°+30°) = \\frac{\\sqrt6+\\sqrt2}{4}$' },
+
+    { id:'t9', sub:'Angle Addition', name:'Sum Formula for Cos', tag:'Formula',
+      formula:'$\\cos(A\\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$',
+      explain:'For cos, the sign FLIPS — a plus on the left gives a minus on the right. Careful with this one!',
+      example:'$\\cos 75° = \\cos 45°\\cos 30° - \\sin 45°\\sin 30°$' },
+
+    { id:'t10', sub:'Double Angle', name:'Double Angle: Sin', tag:'Formula',
+      formula:'$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$',
+      explain:'Put $A=B=\\theta$ in the addition formula. Useful for integrating $\\sin^2$ and $\\cos^2$.',
+      example:'$\\sin 60° = 2\\sin 30°\\cos 30° = 2 \\cdot \\frac{1}{2} \\cdot \\frac{\\sqrt3}{2} = \\frac{\\sqrt3}{2}$' },
+
+    { id:'t11', sub:'Double Angle', name:'Double Angle: Cos', tag:'Formula',
+      formula:'$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = 1-2\\sin^2\\theta$',
+      explain:'Three equivalent forms! Most useful: $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$, key for integration.',
+      example:'$\\cos 90° = \\cos^2 45° - \\sin^2 45° = 0$ ✓' },
+
+    { id:'t12', sub:'Standard Values', name:'Trig Table (Key Angles)', tag:'Values',
+      formula:'$\\sin 0°=0,\\;\\tfrac{1}{2},\\;\\tfrac{\\sqrt2}{2},\\;\\tfrac{\\sqrt3}{2},\\;1$',
+      explain:'For $0°,30°,45°,60°,90°$: sin values are $\\sqrt{0/4},\\sqrt{1/4},\\sqrt{2/4},\\sqrt{3/4},\\sqrt{4/4}$. Cos is reverse order. Tan = sin÷cos.',
+      example:'$\\sin 60°=\\frac{\\sqrt3}{2}$, $\\cos 60°=\\frac{1}{2}$, $\\tan 60°=\\sqrt3$' },
+
+    { id:'t13', sub:'Standard Values', name:'Signs in Quadrants (ASTC)', tag:'Rule',
+      formula:'All · Sin · Tan · Cos (I·II·III·IV)',
+      explain:'"All Students Take Calculus" — In Quadrant I all are +ve, II only sin, III only tan, IV only cos. Angles increase anticlockwise.',
+      example:'$\\sin 120° = +\\sin 60° = \\frac{\\sqrt3}{2}$ (2nd quadrant, sin positive)' },
+
+    { id:'t14', sub:'Inverse & General', name:'General Solution', tag:'Formula',
+      formula:'$\\sin\\theta=\\sin\\alpha \\Rightarrow \\theta = n\\pi + (-1)^n\\alpha$',
+      explain:'Gives ALL solutions of a trig equation. For $\\cos$: $\\theta=2n\\pi\\pm\\alpha$. For $\\tan$: $\\theta=n\\pi+\\alpha$.',
+      example:'$\\sin\\theta = \\frac{1}{2} \\Rightarrow \\theta=n\\pi+(-1)^n\\frac{\\pi}{6}$' },
+  ],
+
+  indices: [
+    { id:'i1', sub:'Laws of Indices', name:'Product Rule', tag:'Law',
+      formula:'$a^m \\times a^n = a^{m+n}$',
+      explain:'When multiplying the same base, ADD the exponents. The base must be the same — you can\'t combine $2^3 \\times 3^2$ this way.',
+      example:'$x^3 \\times x^5 = x^8$' },
+
+    { id:'i2', sub:'Laws of Indices', name:'Quotient Rule', tag:'Law',
+      formula:'$a^m \\div a^n = a^{m-n}$',
+      explain:'When dividing the same base, SUBTRACT the exponents. Works with any real values including fractions and negatives.',
+      example:'$\\frac{x^7}{x^3} = x^4$' },
+
+    { id:'i3', sub:'Laws of Indices', name:'Power of a Power', tag:'Law',
+      formula:'$(a^m)^n = a^{mn}$',
+      explain:'When a power is raised to another power, MULTIPLY the exponents. Not the same as $a^{m^n}$ (which would be $a^{(m^n)}$).',
+      example:'$(x^2)^5 = x^{10}$' },
+
+    { id:'i4', sub:'Laws of Indices', name:'Zero Exponent', tag:'Law',
+      formula:'$a^0 = 1 \\quad (a \\neq 0)$',
+      explain:'Any non-zero base to the power 0 equals 1. Proof: $a^n / a^n = a^{n-n} = a^0$, but any number over itself is 1.',
+      example:'$7^0 = 1$, $(xyz)^0 = 1$' },
+
+    { id:'i5', sub:'Laws of Indices', name:'Negative Exponent', tag:'Law',
+      formula:'$a^{-n} = \\dfrac{1}{a^n}$',
+      explain:'A negative exponent means "take the reciprocal". It does NOT make the number negative!',
+      example:'$2^{-3} = \\frac{1}{8}$, $x^{-1} = \\frac{1}{x}$' },
+
+    { id:'i6', sub:'Laws of Indices', name:'Fractional Exponent', tag:'Law',
+      formula:'$a^{m/n} = \\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$',
+      explain:'The denominator of the fractional exponent is the root, the numerator is the power. Either order gives the same result.',
+      example:'$8^{2/3} = (\\sqrt[3]{8})^2 = 2^2 = 4$' },
+
+    { id:'i7', sub:'Laws of Indices', name:'Product of Powers', tag:'Law',
+      formula:'$(ab)^n = a^n b^n$',
+      explain:'A product raised to a power distributes to each factor. Very useful for simplifying expressions.',
+      example:'$(2x)^3 = 8x^3$' },
+
+    { id:'i8', sub:'Logarithm Laws', name:'Log Definition', tag:'Definition',
+      formula:'$\\log_a b = x \\iff a^x = b$',
+      explain:'The logarithm is the INVERSE of exponentiation. "Log base $a$ of $b$" asks: to what power must $a$ be raised to get $b$?',
+      example:'$\\log_2 8 = 3$ because $2^3 = 8$' },
+
+    { id:'i9', sub:'Logarithm Laws', name:'Product Law', tag:'Log Law',
+      formula:'$\\log(mn) = \\log m + \\log n$',
+      explain:'Log of a product = sum of logs. This converts multiplication into addition — why logs were vital before calculators.',
+      example:'$\\log(6) = \\log(2) + \\log(3)$' },
+
+    { id:'i10', sub:'Logarithm Laws', name:'Quotient Law', tag:'Log Law',
+      formula:'$\\log\\left(\\dfrac{m}{n}\\right) = \\log m - \\log n$',
+      explain:'Log of a quotient = difference of logs. Division becomes subtraction. Same base assumed throughout.',
+      example:'$\\log 5 = \\log 10 - \\log 2 = 1 - 0.301$' },
+
+    { id:'i11', sub:'Logarithm Laws', name:'Power Law', tag:'Log Law',
+      formula:'$\\log(m^n) = n\\log m$',
+      explain:'Exponents inside a log come outside as a multiplier. This is the most used log property in equations.',
+      example:'$\\log(x^3) = 3\\log x$' },
+
+    { id:'i12', sub:'Logarithm Laws', name:'Change of Base', tag:'Log Law',
+      formula:'$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$',
+      explain:'Convert any logarithm to base $c$ (usually 10 or $e$). Essential for calculator work — most calculators only have $\\log_{10}$ and $\\ln$.',
+      example:'$\\log_2 7 = \\frac{\\ln 7}{\\ln 2} \\approx 2.807$' },
+
+    { id:'i13', sub:'Logarithm Laws', name:'Natural Log Key Values', tag:'Key Fact',
+      formula:'$\\ln e = 1,\\;\\ln 1 = 0,\\;e^{\\ln x}=x$',
+      explain:'$e \\approx 2.718$ is Euler\'s number. $\\ln$ means $\\log_e$. These three facts come up constantly in calculus.',
+      example:'$\\ln e^5 = 5$, $e^{\\ln 3} = 3$' },
+
+    { id:'i14', sub:'Binomial Theorem', name:'Binomial Theorem', tag:'Formula',
+      formula:'$(a+b)^n = \\displaystyle\\sum_{r=0}^{n}\\binom{n}{r}a^{n-r}b^r$',
+      explain:'Expands any power of a binomial. $\\binom{n}{r} = \\frac{n!}{r!(n-r)!}$ is the binomial coefficient (from Pascal\'s triangle).',
+      example:'$(x+1)^3 = x^3+3x^2+3x+1$' },
+  ],
+
+  calculus: [
+    { id:'c1', sub:'Limits', name:'Limit Definition', tag:'Concept',
+      formula:'$\\displaystyle\\lim_{x \\to a} f(x) = L$',
+      explain:'As $x$ approaches $a$, $f(x)$ approaches $L$. The function need not equal $L$ at $x=a$ — only the APPROACH matters.',
+      example:'$\\lim_{x\\to 2} x^2 = 4$' },
+
+    { id:'c2', sub:'Limits', name:'Standard Limit (Trig)', tag:'Limit',
+      formula:'$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin x}{x} = 1$',
+      explain:'This limit is fundamental — it appears in the derivative of sin. Works only in RADIANS. As $x\\to 0$, $\\sin x \\approx x$.',
+      example:'$\\lim_{x\\to 0} \\frac{\\sin 3x}{3x} = 1$' },
+
+    { id:'c3', sub:'Limits', name:'Exponential Limit', tag:'Limit',
+      formula:'$\\displaystyle\\lim_{n \\to \\infty}\\left(1+\\dfrac{1}{n}\\right)^n = e$',
+      explain:'This defines Euler\'s number $e \\approx 2.718$. Also: $\\lim_{x\\to 0}(1+x)^{1/x} = e$. Fundamental in growth and calculus.',
+      example:'$(1+\\frac{1}{1000})^{1000} \\approx 2.717$' },
+
+    { id:'c4', sub:'Limits', name:'L\'Hôpital\'s Rule', tag:'Rule',
+      formula:'$\\lim \\dfrac{f(x)}{g(x)} = \\lim \\dfrac{f\'(x)}{g\'(x)}$',
+      explain:'If a limit gives $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$, differentiate numerator and denominator separately (not quotient rule!) and try again.',
+      example:'$\\lim_{x\\to 0}\\frac{\\sin x}{x} = \\lim_{x\\to 0}\\frac{\\cos x}{1} = 1$' },
+
+    { id:'c5', sub:'Integration', name:'Power Rule (Integration)', tag:'Formula',
+      formula:'$\\displaystyle\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C,\\quad n\\neq -1$',
+      explain:'Increase the power by 1 and divide by the new power. Always add the constant $C$ for indefinite integrals!',
+      example:'$\\int x^3\\,dx = \\frac{x^4}{4}+C$' },
+
+    { id:'c6', sub:'Integration', name:'Special Integrals', tag:'Formula',
+      formula:'$\\int e^x dx = e^x+C,\\quad \\int \\frac{1}{x}dx = \\ln|x|+C$',
+      explain:'$e^x$ is its own integral — the only function with this property. $\\frac{1}{x}$ fills the gap left by the power rule when $n=-1$.',
+      example:'$\\int \\frac{3}{x}dx = 3\\ln|x|+C$' },
+
+    { id:'c7', sub:'Integration', name:'Trig Integrals', tag:'Formula',
+      formula:'$\\int \\sin x\\,dx = -\\cos x+C$, $\\int \\cos x\\,dx = \\sin x+C$',
+      explain:'Note the negative sign for $\\int \\sin x$! These reverse the derivatives of sin and cos.',
+      example:'$\\int_0^{\\pi/2}\\sin x\\,dx = [-\\cos x]_0^{\\pi/2} = 1$' },
+
+    { id:'c8', sub:'Integration', name:'Definite Integral (FTC)', tag:'Theorem',
+      formula:'$\\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$',
+      explain:'The Fundamental Theorem of Calculus: find the antiderivative $F$, then substitute the bounds. Computes exact area under a curve.',
+      example:'$\\int_1^4 x^2\\,dx = [\\frac{x^3}{3}]_1^4 = \\frac{64-1}{3} = 21$' },
+
+    { id:'c9', sub:'Integration', name:'Integration by Substitution', tag:'Method',
+      formula:'$\\int f(g(x))g\'(x)\\,dx = \\int f(u)\\,du$',
+      explain:'Let $u = g(x)$, so $du = g\'(x)dx$. Substitution reverses the chain rule. Works when you spot a function and its derivative.',
+      example:'$\\int 2x(x^2+1)^5dx$: let $u=x^2+1$, $du=2x\\,dx$' },
+
+    { id:'c10', sub:'Integration', name:'Integration by Parts', tag:'Method',
+      formula:'$\\int u\\,dv = uv - \\int v\\,du$',
+      explain:'Choose $u$ and $dv$ using LIATE: Logs, Inverse trig, Algebraic, Trig, Exponential — pick $u$ from whichever comes first.',
+      example:'$\\int x e^x dx = xe^x - e^x + C$' },
+
+    { id:'c11', sub:'Continuity', name:'Continuity Condition', tag:'Definition',
+      formula:'$f$ continuous at $a$ if $\\lim_{x\\to a}f(x)=f(a)$',
+      explain:'Three checks: (1) $f(a)$ exists, (2) the limit exists, (3) they\'re equal. All three must hold for continuity.',
+      example:'$f(x)=x^2$ is continuous everywhere since limit = value' },
+
+    { id:'c12', sub:'Area & Volume', name:'Area Between Curves', tag:'Application',
+      formula:'$A = \\displaystyle\\int_a^b [f(x) - g(x)]\\,dx$',
+      explain:'Subtract the lower curve from the upper curve, then integrate. Make sure $f(x) \\geq g(x)$ on $[a,b]$ (or split the interval).',
+      example:'Area between $y=x^2$ and $y=x$: $\\int_0^1(x-x^2)dx=\\frac{1}{6}$' },
+  ],
+
+  deriv: [
+    { id:'d1', sub:'Basic Rules', name:'Definition of Derivative', tag:'Definition',
+      formula:'$f\'(x) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(x+h)-f(x)}{h}$',
+      explain:'The derivative measures the instantaneous rate of change — the slope of the tangent at a point. It\'s the limit of average rates.',
+      example:'For $f(x)=x^2$: $f\'(x)=\\lim_{h\\to 0}\\frac{(x+h)^2-x^2}{h}=2x$' },
+
+    { id:'d2', sub:'Basic Rules', name:'Power Rule', tag:'Rule',
+      formula:'$\\dfrac{d}{dx}(x^n) = nx^{n-1}$',
+      explain:'Bring down the exponent as a coefficient, reduce the power by 1. Works for all real $n$ including fractions and negatives.',
+      example:'$\\frac{d}{dx}(x^5) = 5x^4$, $\\frac{d}{dx}(\\sqrt{x}) = \\frac{1}{2\\sqrt{x}}$' },
+
+    { id:'d3', sub:'Basic Rules', name:'Constant Rule', tag:'Rule',
+      formula:'$\\dfrac{d}{dx}(c) = 0$',
+      explain:'Constants don\'t change, so their rate of change is zero. Also: $\\frac{d}{dx}[cf(x)] = c\\cdot f\'(x)$ — constants factor out.',
+      example:'$\\frac{d}{dx}(7) = 0$, $\\frac{d}{dx}(3x^2) = 6x$' },
+
+    { id:'d4', sub:'Basic Rules', name:'Sum / Difference Rule', tag:'Rule',
+      formula:'$(f \\pm g)\' = f\' \\pm g\'$',
+      explain:'Differentiate each term separately and keep the signs. Differentiation is linear — it distributes over addition.',
+      example:'$\\frac{d}{dx}(x^3 + 2x) = 3x^2 + 2$' },
+
+    { id:'d5', sub:'Product & Quotient', name:'Product Rule', tag:'Rule',
+      formula:'$(uv)\' = u\'v + uv\'$',
+      explain:'"First times derivative of second, plus second times derivative of first." Use when two functions are multiplied.',
+      example:'$(x^2 \\sin x)\' = 2x\\sin x + x^2\\cos x$' },
+
+    { id:'d6', sub:'Product & Quotient', name:'Quotient Rule', tag:'Rule',
+      formula:'$\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u\'v - uv\'}{v^2}$',
+      explain:'"Low d-high minus high d-low, square the bottom and away we go." Apply when a function is divided by another.',
+      example:'$\\frac{d}{dx}\\frac{x^2}{\\cos x} = \\frac{2x\\cos x + x^2\\sin x}{\\cos^2 x}$' },
+
+    { id:'d7', sub:'Product & Quotient', name:'Chain Rule', tag:'Rule',
+      formula:'$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx}$',
+      explain:'For composite functions $f(g(x))$: differentiate the outer function first (keeping inner unchanged), then multiply by derivative of inner.',
+      example:'$\\frac{d}{dx}(\\sin(x^2)) = \\cos(x^2) \\cdot 2x$' },
+
+    { id:'d8', sub:'Standard Derivatives', name:'Exponential & Log', tag:'Standard',
+      formula:'$\\frac{d}{dx}(e^x)=e^x,\\quad \\frac{d}{dx}(\\ln x)=\\frac{1}{x}$',
+      explain:'$e^x$ is the unique function that is its own derivative — this is WHY $e$ is special. $\\ln x$ gives the reciprocal function.',
+      example:'$\\frac{d}{dx}(e^{3x}) = 3e^{3x}$ (chain rule)' },
+
+    { id:'d9', sub:'Standard Derivatives', name:'Trig Derivatives', tag:'Standard',
+      formula:'$(\\sin x)\'=\\cos x,\\quad (\\cos x)\'=-\\sin x$',
+      explain:'Differentiating sin gives cos, cos gives −sin, −sin gives −cos, −cos gives sin — it cycles every 4 steps.',
+      example:'$(\\tan x)\' = \\sec^2 x$, $(\\sec x)\' = \\sec x\\tan x$' },
+
+    { id:'d10', sub:'Standard Derivatives', name:'Inverse Trig', tag:'Standard',
+      formula:'$\\frac{d}{dx}(\\sin^{-1}x)=\\dfrac{1}{\\sqrt{1-x^2}}$',
+      explain:'The derivatives of inverse trig functions involve square roots and rational expressions. Key for integrating $\\frac{1}{\\sqrt{1-x^2}}$.',
+      example:'$\\frac{d}{dx}(\\tan^{-1}x)=\\frac{1}{1+x^2}$' },
+
+    { id:'d11', sub:'Applications', name:'Tangent Line', tag:'Application',
+      formula:'$y - y_1 = f\'(x_1)(x - x_1)$',
+      explain:'The derivative gives the slope of the tangent at $(x_1, y_1)$. This is the point-slope form of the tangent line equation.',
+      example:'$f(x)=x^2$ at $(2,4)$: $f\'(2)=4$, so $y-4=4(x-2)$' },
+
+    { id:'d12', sub:'Applications', name:'Maxima & Minima', tag:'Application',
+      formula:'$f\'(x)=0$ and $f\'\'(x) \\lessgtr 0$',
+      explain:'At extrema, the slope is zero. If $f\'\'(x)<0$ it\'s a maximum (concave down), if $f\'\'(x)>0$ it\'s a minimum (concave up).',
+      example:'$f(x)=x^2$: $f\'(x)=2x=0$ at $x=0$, $f\'\'(0)=2>0$ ∴ min' },
+
+    { id:'d13', sub:'Applications', name:'Implicit Differentiation', tag:'Method',
+      formula:'$\\dfrac{d}{dx}[y^n] = ny^{n-1}\\dfrac{dy}{dx}$',
+      explain:'When $y$ is not isolated, differentiate both sides with respect to $x$. Every time you differentiate $y$, multiply by $\\frac{dy}{dx}$ (chain rule).',
+      example:'$x^2+y^2=25 \\Rightarrow 2x+2y\\frac{dy}{dx}=0 \\Rightarrow \\frac{dy}{dx}=-\\frac{x}{y}$' },
+
+    { id:'d14', sub:'Applications', name:'Related Rates', tag:'Application',
+      formula:'$\\dfrac{dA}{dt} = \\dfrac{dA}{dx}\\cdot\\dfrac{dx}{dt}$',
+      explain:'Use the chain rule when quantities change with time. Find how fast one thing changes given the rate of change of another.',
+      example:'Balloon radius growing at 2 cm/s — how fast is volume changing?' },
+  ],
+};
+
+// ============================================================
+// BUILD CARDS
+// ============================================================
+let bookmarks = JSON.parse(localStorage.getItem('formulae-bm') || '[]');
+let allCards  = [];
+
+function buildAllCards() {
+  Object.entries(FORMULAS).forEach(([topic, formulas]) => {
+    const sec = document.getElementById(`sec-${topic}`);
+    // group by sub
+    const subs = {};
+    formulas.forEach(f => {
+      if (!subs[f.sub]) subs[f.sub] = [];
+      subs[f.sub].push(f);
+    });
+    // update badge
+    document.getElementById(`badge-${topic}`).textContent = formulas.length;
+
+    Object.entries(subs).forEach(([subName, items]) => {
+      const subDiv = document.createElement('div');
+      subDiv.className = 'subsection';
+      subDiv.innerHTML = `<div class="subsection-title">${subName}</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'cards-grid';
+      items.forEach(f => {
+        grid.appendChild(makeCard(f, topic));
+      });
+      subDiv.appendChild(grid);
+      sec.appendChild(subDiv);
+    });
+  });
+
+  // trigger MathJax
+  if (window.MathJax) {
+    MathJax.startup.promise.then(() => MathJax.typesetPromise());
+  }
+}
+
+function makeCard(f, topic) {
+  const isSaved = bookmarks.includes(f.id);
+  const wrap = document.createElement('div');
+  wrap.className = `card-wrap`;
+  wrap.dataset.id = f.id;
+  wrap.dataset.topic = topic;
+  wrap.dataset.name = (f.name + ' ' + f.formula + ' ' + f.tag).toLowerCase();
+
+  wrap.innerHTML = `
+    <div class="card-inner">
+      <div class="card-face card-front card-${topic}">
+        <button class="bm-btn ${isSaved?'saved':''}" data-id="${f.id}" title="Bookmark">${isSaved?'★':'☆'}</button>
+        <div class="card-tag">${f.tag}</div>
+        <div class="card-formula">${f.formula}</div>
+        <div class="card-name">${f.name}</div>
+        <div class="card-flip-cue">↻ tap to explain</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="back-label">💡 Explanation</div>
+        <div class="back-text">${f.explain}</div>
+        <div class="back-example">📌 ${f.example}</div>
+        <div class="card-flip-cue" style="transform:none;position:absolute;bottom:10px;right:12px;">↻ tap to flip back</div>
+      </div>
+    </div>
+  `;
+
+  wrap.addEventListener('click', e => {
+    if (e.target.classList.contains('bm-btn')) return;
+    wrap.classList.toggle('flipped');
+    if (wrap.classList.contains('flipped') && window.MathJax) {
+      MathJax.typesetPromise([wrap]);
+    }
+  });
+
+  wrap.querySelector('.bm-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    toggleBookmark(f, topic, wrap.querySelector('.bm-btn'));
+  });
+
+  allCards.push({ wrap, f, topic });
+  return wrap;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(`sec-${tab.dataset.topic}`).classList.add('active');
+    // close any flipped cards
+    document.querySelectorAll('.card-wrap.flipped').forEach(c => c.classList.remove('flipped'));
+    // retypeset
+    if (window.MathJax) MathJax.typesetPromise();
+    clearSearch();
+  });
+});
+
+// ============================================================
+// SEARCH
+// ============================================================
+let searchTimeout;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => doSearch(e.target.value.trim().toLowerCase()), 150);
+});
+
+function doSearch(q) {
+  // show all tabs during search
+  if (q) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.topic-section').forEach(s => s.classList.add('active'));
+  }
+  let matchCount = 0;
+  allCards.forEach(({wrap, f}) => {
+    const matches = !q || (f.name + ' ' + f.formula + ' ' + f.tag + ' ' + f.explain + ' ' + f.sub).toLowerCase().includes(q);
+    wrap.classList.toggle('hidden', !matches);
+    wrap.classList.toggle('search-match', !!q && matches);
+    if (matches) matchCount++;
+  });
+  document.getElementById('no-results').style.display = (!q || matchCount > 0) ? 'none' : 'block';
+
+  if (!q) {
+    // restore active tab
+    const activeTab = document.querySelector('.tab') ;
+    activeTab.classList.add('active');
+    document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-algebra').classList.add('active');
+    document.querySelectorAll('.card-wrap').forEach(c => { c.classList.remove('hidden'); c.classList.remove('search-match'); });
+    document.getElementById('no-results').style.display = 'none';
+  }
+}
+
+function clearSearch() {
+  const s = document.getElementById('search');
+  if (s.value) { s.value = ''; doSearch(''); }
+}
+
+// ============================================================
+// BOOKMARKS
+// ============================================================
+document.getElementById('bm-toggle-btn').addEventListener('click', () => {
+  document.getElementById('bookmarks-panel').classList.toggle('open');
+  renderBookmarks();
+});
+document.getElementById('bm-close').addEventListener('click', () => {
+  document.getElementById('bookmarks-panel').classList.remove('open');
+});
+
+function toggleBookmark(f, topic, btn) {
+  const idx = bookmarks.indexOf(f.id);
+  if (idx === -1) {
+    bookmarks.push(f.id);
+    btn.textContent = '★'; btn.classList.add('saved');
+    showToast('🔖 Bookmarked!');
+  } else {
+    bookmarks.splice(idx, 1);
+    btn.textContent = '☆'; btn.classList.remove('saved');
+    showToast('Bookmark removed');
+    renderBookmarks();
+  }
+  localStorage.setItem('formulae-bm', JSON.stringify(bookmarks));
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bookmarks-list');
+  if (bookmarks.length === 0) {
+    list.innerHTML = '<div class="bm-empty">No bookmarks yet.<br>Tap ☆ on any card to save it.</div>';
+    return;
+  }
+  const allFormulas = Object.entries(FORMULAS).flatMap(([t, arr]) => arr.map(f => ({...f, topic: t})));
+  const saved = allFormulas.filter(f => bookmarks.includes(f.id));
+  list.innerHTML = saved.map(f => `
+    <div class="bm-card">
+      <button class="bm-remove" data-id="${f.id}">✕</button>
+      <div class="bm-card-topic">${f.topic.toUpperCase()} · ${f.sub}</div>
+      <div class="bm-card-formula">${f.formula}</div>
+      <div class="bm-card-name">${f.name}</div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.bm-remove').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      bookmarks = bookmarks.filter(b => b !== id);
+      localStorage.setItem('formulae-bm', JSON.stringify(bookmarks));
+      // update card star
+      const cardBm = document.querySelector(`.bm-btn[data-id="${id}"]`);
+      if (cardBm) { cardBm.textContent = '☆'; cardBm.classList.remove('saved'); }
+      renderBookmarks();
+    });
+  });
+
+  if (window.MathJax) MathJax.typesetPromise([list]);
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+const allFormulas = () => Object.entries(FORMULAS).flatMap(([t, arr]) => arr.map(f => ({...f, topic: t})));
+
+let quizQs = [], quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+document.getElementById('quiz-btn').addEventListener('click', startQuiz);
+document.getElementById('quiz-close').addEventListener('click', () => document.getElementById('quiz-overlay').classList.remove('open'));
+document.getElementById('quiz-overlay').addEventListener('click', e => { if (e.target === document.getElementById('quiz-overlay')) document.getElementById('quiz-overlay').classList.remove('open'); });
+document.getElementById('quiz-restart').addEventListener('click', startQuiz);
+document.getElementById('quiz-next').addEventListener('click', () => { quizIdx++; renderQuizQ(); });
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startQuiz() {
+  const pool = shuffle(allFormulas()).slice(0, 10);
+  quizQs = pool.map(f => {
+    const type = Math.floor(Math.random() * 3);
+    const others = shuffle(allFormulas().filter(x => x.id !== f.id)).slice(0, 3);
+    if (type === 0) {
+      // given formula, pick name
+      return { q: 'What is the name of this formula?', hint: f.formula, correct: f.name, opts: shuffle([f.name, ...others.map(o=>o.name)]) };
+    } else if (type === 1) {
+      // given name, pick which formula matches
+      return { q: `Which formula represents <strong>${f.name}</strong>?`, hint: `Topic: ${f.topic.toUpperCase()}`, correct: f.formula, opts: shuffle([f.formula, ...others.map(o=>o.formula)]) };
+    } else {
+      // given name, what is it used for? (tag)
+      return { q: `<strong>${f.name}</strong> is a…`, hint: f.formula, correct: f.tag, opts: shuffle([f.tag, ...shuffle(['Identity','Rule','Formula','Law','Definition','Key Fact','Standard']).filter(t=>t!==f.tag).slice(0,3)]) };
+    }
+  });
+  quizIdx = 0; quizScore = 0; quizAnswered = false;
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-body').style.display = 'block';
+  document.getElementById('quiz-next').style.display = 'none';
+  document.getElementById('quiz-overlay').classList.add('open');
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if (quizIdx >= quizQs.length) { showQuizResult(); return; }
+  quizAnswered = false;
+  const q = quizQs[quizIdx];
+  const pct = ((quizIdx)/quizQs.length*100);
+  document.getElementById('quiz-progress-bar').style.width = pct + '%';
+  document.getElementById('quiz-q-num').textContent = `Question ${quizIdx+1} of ${quizQs.length}`;
+  document.getElementById('quiz-question').innerHTML = q.q;
+  document.getElementById('quiz-formula-hint').innerHTML = q.hint;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-feedback').style.color = '';
+  document.getElementById('q-score').textContent = quizScore;
+  document.getElementById('q-ans').textContent = quizIdx;
+  document.getElementById('quiz-next').style.display = 'none';
+
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'qopt';
+    btn.innerHTML = opt;
+    btn.addEventListener('click', () => answerQ(opt, q.correct, btn));
+    opts.appendChild(btn);
+  });
+
+  if (window.MathJax) MathJax.typesetPromise([document.getElementById('quiz-box')]);
+}
+
+function answerQ(chosen, correct, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  document.querySelectorAll('.qopt').forEach(b => b.disabled = true);
+  const fb = document.getElementById('quiz-feedback');
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    fb.textContent = '✓ Correct!';
+    fb.style.color = 'var(--green)';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.qopt').forEach(b => { if (b.innerHTML === correct) b.classList.add('correct'); });
+    fb.textContent = '✗ Incorrect';
+    fb.style.color = 'var(--pink)';
+  }
+  document.getElementById('q-score').textContent = quizScore;
+  document.getElementById('q-ans').textContent = quizIdx + 1;
+  document.getElementById('quiz-next').style.display = 'inline-flex';
+}
+
+function showQuizResult() {
+  document.getElementById('quiz-body').style.display = 'none';
+  document.getElementById('quiz-result').classList.add('show');
+  document.getElementById('quiz-progress-bar').style.width = '100%';
+  const pct = Math.round(quizScore/quizQs.length*100);
+  document.getElementById('res-score').textContent = `${quizScore}/${quizQs.length}`;
+  document.getElementById('res-msg').textContent =
+    pct === 100 ? '🌟 Perfect! You're a formula master!' :
+    pct >= 80  ? '🎉 Excellent! Nearly there!' :
+    pct >= 60  ? '👍 Good effort! Keep revising.' :
+    pct >= 40  ? '📚 Keep studying — you\'ll get it!' :
+                 '💪 Don\'t give up! Review the cards.';
+  document.getElementById('quiz-next').style.display = 'none';
+}
+
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+let dark = true;
+document.getElementById('theme-btn').addEventListener('click', () => {
+  dark = !dark;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.getElementById('theme-btn').textContent = dark ? '🌙' : '☀️';
+  showToast(dark ? '🌙 Dark mode on' : '☀️ Light mode on');
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// PWA
+// ============================================================
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+
+// ============================================================
+// INIT
+// ============================================================
+buildAllCards();
+
+// Stagger card entrance
+setTimeout(() => {
+  document.querySelectorAll('.card-wrap').forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(18px)';
+    c.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+    setTimeout(() => { c.style.opacity=''; c.style.transform=''; }, 30 + i * 8);
+  });
+}, 100);
+</script>
+</body>
+</html>
